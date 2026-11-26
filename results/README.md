@@ -1,5 +1,7 @@
 # Measurements and interpretation
 
+The [separate native Windows results](windows-local/README.md) cover web-Google and web-BerkStan with 1, 2, 4 and 8 threads on the Intel Core i5-10300H laptop. The remainder of this page describes the historical Ubuntu CI experiment.
+
 The source of record is [GitHub Actions run 45771740504](https://github.com/Kshitij-dg/Ligra-_implementation/actions/runs/45771740504), at source commit `0fb498889b902ab576ccd103d93b5fd697c9b037`. It passed release and AddressSanitizer/UndefinedBehaviorSanitizer tests, the quick CLI demo, and the benchmark. The same Ubuntu 24.04 runner, with four visible Xeon 6973P-C vCPUs and GCC 13.3, ran all 1-, 2- and 4-thread comparisons. These are CI measurements. Sharanga assigned zero job IDs after rejecting the CPU association.
 
 ## Files and units

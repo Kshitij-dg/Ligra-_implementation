@@ -1,6 +1,33 @@
 # Live demonstration · 10–15 minutes
 
-## Before the session
+## Native Windows run
+
+Run these from an ordinary PowerShell terminal at the project root. The live demo takes the small input through a two-edge chunked archive and checks the full CSR and compressed distance files.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File scripts/build_windows.ps1 -Verify
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File scripts/run_demo_windows.ps1 -Threads 8
+```
+
+For the larger graphs, show recorded measurements during the viva. This reads the saved medians and opens no benchmark process.
+
+```powershell
+Import-Csv results/windows-local/summaries/all-configurations.csv |
+  Where-Object { $_.chunk -eq '0' } |
+  Format-Table dataset,source,threads,reached,csr_bfs_ms,compressed_bfs_ms,break_even_queries
+Get-ChildItem results/windows-local/figures
+```
+
+To rerun a recorded case after the demo, create a separate output and use the verified input and original source ID:
+
+```powershell
+$env:OMP_DYNAMIC = 'FALSE'
+.\build-win\ligraplus.exe benchmark data/downloads/web-Google.txt 860237 4 5 build-win/google-repeat.csv 0 4096 1024 256 128
+```
+
+Budget about 2 minutes to explain normalization, 3 minutes for the archive and distances, 3 minutes for thread and chunk correctness, and 4–6 minutes to explain the saved compression, BFS, and amortization figures. Discuss eight software threads on four physical cores, and identify the historical Linux CI results by hardware.
+
+## Linux alternate demo
 
 From the project root, build with `make -j2 all test` and run `python3 scripts/generate_graphs.py`. Open the six plots under `results/figures/` and the raw benchmark directory locally. On an HPC login node, compile the binaries there and run demonstrations through the allocated compute-node smoke job. Have a local Linux or MSYS2 terminal ready so the session does not depend on a queue.
 

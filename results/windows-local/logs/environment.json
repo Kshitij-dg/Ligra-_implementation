@@ -1,0 +1,32 @@
+{
+  "recorded_at": "2026-11-26T15:05:03.962983+05:30",
+  "windows": "Windows-11-10.0.26200-SP0",
+  "cpu": "Intel(R) Core(TM) i5-10300H CPU @ 2.50GHz",
+  "physical_cores": 4,
+  "logical_processors": 8,
+  "physical_ram_bytes": 38438371328,
+  "available_ram_bytes": 22791540736,
+  "gcc": "g++ (Rev2, Built by MSYS2 project) 14.2.0",
+  "flags": "-std=c++17 -O2 -fopenmp -Wall -Wextra -Wpedantic; link: -static -fopenmp",
+  "python": "3.12.10",
+  "benchmark_executable_sha256": "bb185ac5125892837553b34f5dc48c5c5126e125371c77dd1d30767709614504",
+  "omp": {
+    "OMP_DYNAMIC": "FALSE"
+  },
+  "threads": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "chunk_edges": [
+    0,
+    4096,
+    1024,
+    256,
+    128
+  ],
+  "warmups": 1,
+  "measured_trials": 5,
+  "source_commit": "3f0de8cb9015d5d834dc67fcaedcc7b4766c6c4a"
+}

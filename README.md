@@ -4,7 +4,21 @@ Project 13 studies how storing a directed graph as variable-byte adjacency gaps 
 
 ## Build and verify
 
-Use GCC 8.5 or newer with C++17 and OpenMP, GNU Make and Bash. Python 3.10+ generates data and Python with Matplotlib generates plots. The verified runtime is Ubuntu 24.04 with GCC 13.3. Sharanga's GCC 8.5 also compiled the project. On MSYS2 UCRT64, the Makefile selects `.exe` targets. The native linker on the development workstation returned exit 116, so the shipped runtime validation uses Linux.
+### Native Windows PowerShell
+
+Run from the project directory with the existing x64 MSYS2 UCRT64 GCC. The scripts use PowerShell and ordinary native Windows executables.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File scripts/build_windows.ps1 -Verify
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File scripts/run_demo_windows.ps1 -Threads 8
+.\build-win\ligraplus.exe --help
+```
+
+The Windows build uses `-std=c++17 -O2 -fopenmp -Wall -Wextra -Wpedantic`. The build script puts the selected GCC bin directory first on its process-local PATH during compilation and links the GCC/OpenMP libraries statically so the executables run from the normal PowerShell PATH. The original linker exit 116 was reproduced by putting Git for Windows’ `libintl-8.dll` ahead of UCRT64’s DLL during a minimal link. [Native diagnosis and test logs](results/windows-local/logs/)
+
+### Linux
+
+Use GCC 8.5 or newer with C++17 and OpenMP, GNU Make and Bash. The Linux CI run used Ubuntu 24.04 with GCC 13.3. Sharanga's GCC 8.5 also compiled the project. Python 3.10+ generates experimental graphs, and Matplotlib generates the plots.
 
 ```sh
 make -j2 all test
@@ -37,6 +51,21 @@ Chunk width `0` means whole adjacency lists. BFS takes the original source ID an
 
 ## Reproduce the experiments
 
+### Windows web graphs
+
+Use Python 3.11+ and Matplotlib 3.7+ for plotting. The benchmark script acquires the official SNAP archives using Windows `curl.exe` when needed, verifies gzip integrity, records SHA-256, and chooses source IDs by exact serial BFS before timing. It runs one native benchmark process at a time and checks current memory and disk headroom.
+
+```powershell
+$Python = 'python'
+if (Test-Path .\build\plot-python\python.exe) { $Python = '.\build\plot-python\python.exe' }
+& $Python scripts/benchmark_windows.py --phase all
+& $Python scripts/plot_windows.py --verify-input-files
+```
+
+Use `--phase inputs`, `--phase select`, or `--phase benchmark` to run a single stage. Choose an unused `--out` directory for a new run if you want to preserve the published native measurements. The published results use an Intel Core i5-10300H, four physical cores, eight logical processors, GCC 14.2.0, and 1, 2, 4 and 8 OpenMP threads. [Native measurements, input hashes, and figures](results/windows-local/README.md)
+
+### Linux CI experiment
+
 ```sh
 python3 scripts/generate_graphs.py
 mkdir -p data/downloads
@@ -53,7 +82,7 @@ For a single granularity sweep, run `./build/ligraplus benchmark data/generated/
 
 ### Measured results
 
-All published measurements were collected on a four-vCPU Ubuntu 24.04 GitHub Actions runner with an Intel Xeon 6973P-C and GCC 13.3. The sweep includes four graphs, three thread counts, and five widths, giving 60 configurations and 300 measured trials. The table shows four-thread whole-list medians. [Raw measurements, memory accounting, six figures, and interpretation](results/README.md)
+The earlier Linux measurements were collected on a four-vCPU Ubuntu 24.04 GitHub Actions runner with an Intel Xeon 6973P-C and GCC 13.3. The sweep includes four graphs, three thread counts, and five widths, giving 60 configurations and 300 measured trials. The table shows four-thread whole-list medians. [Raw measurements, memory accounting, six figures, and interpretation](results/README.md)
 
 | Graph | Vertices | Normalized edges | CSR MiB | Compressed MiB | Saving | CSR BFS | Compressed BFS |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -66,8 +95,8 @@ The model gives finite break-even counts only for the two whole-list random-loca
 
 ## Deployment and demonstration
 
-See the [Sharanga compile and Slurm runbook](hpc/README.md), the [10–15 minute demo](presentation/demo.md), and the [nine-slide presentation](presentation/ligraplus.pptx). Sharanga accepted SSH and compiled both tests and the CLI. Slurm rejected the CPU partition association before assigning a job ID, so the measurements in this repository come from the authorized Linux CI fallback.
+See the [Sharanga compile and Slurm runbook](hpc/README.md), the [10–15 minute demo](presentation/demo.md), and the [nine-slide presentation](presentation/ligraplus.pptx). In the earlier Sharanga attempt, the login node compiled both tests and the CLI. Slurm rejected the CPU partition association before assigning a job ID. The two measured environments are Windows and Linux CI.
 
 ## Limits
 
-The loader supports directed, unweighted in-memory graphs and up to 32-bit vertex ranks. `LIGRAPLUS_MAX_BYTES` defaults to 2 GiB and guards the main vector allocations. Set a budget suitable for the machine or scheduler allocation, allowing headroom for the runtime and allocator. The build implements sparse outgoing BFS with sequential preprocessing. Full decoding and traversal use OpenMP. Benchmarks use source 0 and one runner allocation, so source sensitivity, dedicated-node performance, and scaling beyond four threads remain unmeasured.
+The loader supports directed, unweighted in-memory graphs and up to 32-bit vertex ranks. `LIGRAPLUS_MAX_BYTES` defaults to 2 GiB and guards the main vector allocations. Set a budget suitable for the machine or scheduler allocation, allowing headroom for the runtime and allocator. The build implements sparse outgoing BFS with sequential preprocessing. Full decoding and traversal use OpenMP. Windows eight-thread results use simultaneous multithreading on four physical cores. The laptop and Linux CI runner have different hardware and compiler flags, and dedicated-node scaling remains unmeasured.

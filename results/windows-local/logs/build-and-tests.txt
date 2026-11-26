@@ -1,0 +1,18 @@
+Compiler: g++.exe (Rev2, Built by MSYS2 project) 14.2.0
+Flags: -std=c++17 -O2 -fopenmp -Wall -Wextra -Wpedantic -Iinclude / link: -static -fopenmp
+Usage:
+  ligraplus encode INPUT ARCHIVE [CHUNK_EDGES]
+  ligraplus decode ARCHIVE OUTPUT
+  ligraplus validate INPUT ARCHIVE
+  ligraplus bfs csr|compressed INPUT SOURCE [THREADS] [DISTANCES.tsv]
+  ligraplus memory csr|compressed INPUT SOURCE THREADS
+  ligraplus sources INPUT OUTPUT.csv
+  ligraplus benchmark INPUT SOURCE THREADS TRIALS OUTPUT.csv [CHUNK_EDGES ...]
+Use original vertex IDs for SOURCE. Chunk size 0 means whole adjacency lists.
+PASS D1: byte boundaries, exact normalized adjacency, large IDs, and malformed input
+PASS D3: six chunk widths, reverse-order chunk decoding, and invalid chunk offsets
+PASS D2: every source, directed reachability, competing discovery, and isolated vertices
+PASS D3: hub BFS across six widths with competing discovery
+Built build-win/ligraplus.exe (3337137 bytes)
+Built build-win/test_codec.exe (3307659 bytes)
+Built build-win/test_bfs.exe (3312487 bytes)

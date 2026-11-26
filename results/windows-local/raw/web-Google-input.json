@@ -1,0 +1,12 @@
+{
+  "dataset": "web-Google",
+  "source_page": "https://snap.stanford.edu/data/web-Google.html",
+  "archive_url": "https://snap.stanford.edu/data/web-Google.txt.gz",
+  "archive_sha256": "bcac0af0471d749f4a8c010bca92b61cf2868a0570741de06892fc062f265ea6",
+  "expanded_sha256": "8c0f453f1eb1e24ad145e36e542b129083237e96e585abae768927bdb70167d1",
+  "archive_bytes": 21168784,
+  "expanded_bytes": 75380115,
+  "gzip_verified": true,
+  "published_vertices": 875713,
+  "published_edges": 5105039
+}

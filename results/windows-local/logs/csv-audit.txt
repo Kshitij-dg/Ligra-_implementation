@@ -1,0 +1,4 @@
+PASS: 80 configurations, 400 measured trials and 12 isolated RSS probes.
+Finite break-even: 11. No finite break-even: 69.
+Validated trial IDs, reachability, graph and memory counts, stage sums, and paired formulas.
+The C++ benchmark verified the actual team and complete BFS arrays for every successful trial.

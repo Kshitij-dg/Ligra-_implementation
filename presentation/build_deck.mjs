@@ -98,30 +98,43 @@ slide(7, "D3 · GRANULARITY", "Each chunk can restart independently", [
   body("Tests decode chunks in reverse order and compare exact adjacency and complete BFS distances at every width."),
 ], "3:05–3:40. Contrast one long serial adjacency stream with independent work on smaller pieces. A separate per-vertex chunk index and more restart gaps add overhead even when many lists fit in one chunk.");
 
-const lines = (await readFile("results/granularity.csv", "utf8")).trim().split(/\r?\n/);
-const keys = lines.shift().split(",");
-const measured = lines.map(s => Object.fromEntries(s.split(",").map((value, i) => [keys[i], value])));
-const whole = measured.filter(r => r.threads === "4" && r.chunk === "0");
+async function readCsv(file) {
+  const lines = (await readFile(file, "utf8")).trim().split(/\r?\n/);
+  const keys = lines.shift().split(",");
+  return lines.map(s => Object.fromEntries(s.split(",").map((value, i) => [keys[i], value])));
+}
+const windows = "results/windows-local/summaries";
+const measured = await readCsv(`${windows}/all-configurations.csv`);
+const selected = await readCsv(`${windows}/selected-sources.csv`);
+const high = selected.filter(r => r.selection === "primary");
+const wins = measured.filter(r => r.break_even_status === "finite");
+const shortest = wins.slice().sort((a,b) => Number(a.break_even_queries) - Number(b.break_even_queries))[0];
 const tableRow = (values, header = false) => across(values.map((value, i) =>
   line(value, header ? 18 : 24, {
-    width: fixed([335, 170, 180, 215, 125][i]), bold: header || i === 0,
+    width: fixed([270, 170, 180, 230, 220][i]), bold: header || i === 0,
     mono: header || i > 0, color: header ? colors.teal : colors.ink,
   })), 13);
 
-slide(8, "MEASUREMENTS", "Whole lists saved 12–51% of graph storage", [
-  line("GitHub Actions · Xeon 6973P-C · 4 OpenMP threads · medians of five trials", 22, { color: colors.muted }),
-  tableRow(["GRAPH", "SAVING", "CSR BFS", "COMPRESSED BFS", "UNITS"], true),
+slide(8, "MEASUREMENTS", "Whole-list compression on two web graphs", [
+  line("Windows · Core i5-10300H · 4 OpenMP threads · medians of five trials", 22, { color: colors.muted }),
+  tableRow(["PRIMARY SOURCE", "REACHED", "CSR BFS (ms)", "COMP. BFS (ms)", "BYTES SAVED"], true),
   divider(),
-  ...whole.map(r => tableRow([r.dataset.replace(".txt", ""), `${Number(r.saving_pct).toFixed(1)}%`,
-    Number(r.csr_bfs_ms).toFixed(2), Number(r.compressed_bfs_ms).toFixed(2), "ms"])),
-], "3:40–4:30. This is the Linux CI fallback, not Sharanga. Whole-list compression saved the most on the random-local inputs. At four threads all whole-list BFS medians were slower than their paired CSR medians. The saved CSVs include isolated working-set probes and every chunk width.");
+  ...high.map(source => {
+    const r = measured.find(q => q.source === source.source && q.dataset === source.dataset + ".txt"
+      && q.threads === "4" && q.chunk === "0");
+    return tableRow([source.dataset, `${Number(source.reached_pct).toFixed(1)}%`, Number(r.csr_bfs_ms).toFixed(1),
+      Number(r.compressed_bfs_ms).toFixed(1), `${Number(r.saving_pct).toFixed(1)}%`]);
+  }),
+  body("The full sweep includes low-reachability sources, five chunk widths and 1, 2, 4 and 8 threads."),
+], "3:40–4:30. These measurements are native Windows with GCC 14.2 and four physical cores. The graphs are the official directed SNAP web releases. Four and eight threads share the same four physical cores. The historical Linux CI runner is documented separately.");
 
-slide(9, "TAKEAWAYS", "Storage savings do not guarantee faster BFS", [
-  strong("D1–D3 passed exact correctness checks."),
-  body("Use the layout that matches the workload. Whole lists minimize metadata. Chunking exposes hub parallelism at an added cost."),
-  strong("Sharanga CPU measurements remain pending."),
-  body("The account lacked a compute-partition association. The repository includes the Linux results, Slurm scripts, and an offline demo."),
-], "4:30–5:00. Recap byte savings, correct distances and the chunk trade-off. Future work is a same-node 4–32 thread sweep with a valid Sharanga CPU association, and finer control over chunk scheduling.");
+slide(9, "TAKEAWAYS", "BFS performance depends on the workload", [
+  strong(`Compression was faster in ${wins.length} of ${measured.length} measured configurations.`),
+  body(shortest ? `The earliest modeled encoding break-even was ${shortest.break_even_queries} traversals. The model uses the paired CSR median.`
+                : "The measured median pairs gave no finite encoding break-even."),
+  strong("Exact adjacency and distance checks passed."),
+  body("Separate four-thread repeats reversed both whole-list speedups. Treat the small timing gains as workload- and run-dependent."),
+], "4:30–5:00. Confirm D1–D3 and explain the simple model. The Windows laptop has four physical cores. Keep the Linux CI results separate. No CPU job ran on Sharanga because Slurm rejected the account/partition association.");
 
 const qa = "build/presentation-preview";
 await mkdir(qa, { recursive: true });

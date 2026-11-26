@@ -1,0 +1,13 @@
+original GCC exit=1 collect2.exe: error: ld returned 116 exit status
+ucrt-first GCC exit=0
+git-libintl-8 GCC exit=1 collect2.exe: error: ld returned 116 exit status
+git-libwinpthread-1 GCC exit=0
+git-zlib1 GCC exit=0
+git-libzstd GCC exit=0
+
+UCRT64-first minimal C++17:
+PASS C++17 Windows
+UCRT64-first minimal OpenMP:
+OpenMP team=4
+Normal PATH statically linked minimal OpenMP:
+OpenMP team=4

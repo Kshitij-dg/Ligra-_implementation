@@ -12,6 +12,7 @@ Run `python3 scripts/generate_graphs.py` from the project root. It writes a path
 | --- | --- | ---: | ---: |
 | [soc-Epinions1](https://snap.stanford.edu/data/soc-Epinions1.html) | Directed, unweighted edge list | 75,879 | 508,837 |
 | [web-Google](https://snap.stanford.edu/data/web-Google.html) | Directed, unweighted edge list | 875,713 | 5,105,039 |
+| [web-BerkStan](https://snap.stanford.edu/data/web-BerkStan.html) | Directed, unweighted edge list | 685,230 | 7,600,595 |
 | [Email-Enron](https://snap.stanford.edu/data/email-Enron.html) | Undirected email network, plain-text edge list | 36,692 | 183,831 |
 
 To reproduce the public-data run, download Epinions with the commands below. Optional inputs can be downloaded from their dataset pages. Save the compressed files under `data/downloads/` as `web-Google.txt.gz` or `Email-Enron.txt.gz` and decompress them before benchmarking. For Enron, the CLI interprets each supplied pair as an arc. To study an undirected graph, explicitly emit both orientations and record that transformation.
@@ -24,6 +25,8 @@ sha256sum data/downloads/soc-Epinions1.txt.gz data/downloads/soc-Epinions1.txt
 ```
 
 Benchmark runs record SHA-256 and raw and normalized graph counts in their output. The loader retains every input vertex, sorts outgoing neighbors, removes self-loops, and collapses duplicate directed pairs. Original IDs without a declaration or incident edge cannot be recovered from an edge-list file.
+
+On Windows, run `python scripts/benchmark_windows.py --phase inputs` to download or verify [web-Google](https://snap.stanford.edu/data/web-Google.txt.gz) and [web-BerkStan](https://snap.stanford.edu/data/web-BerkStan.txt.gz). It checks gzip integrity during extraction and records both archive and expanded SHA-256 hashes. Raw edge-list counts matched SNAP. Normalization retained 875,713 vertices and 5,105,039 directed edges for web-Google, and 685,230 vertices and 7,600,595 directed edges for web-BerkStan. No duplicate pair or self-loop was removed from these two downloaded releases. [Input manifests and source candidates](../results/windows-local/raw/)
 
 ## Optional sharing through Google Drive
 

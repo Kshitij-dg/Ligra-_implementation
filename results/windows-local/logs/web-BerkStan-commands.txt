@@ -1,0 +1,53 @@
+2026-11-26T15:01:24.844580+05:30 ligraplus.exe sources data\downloads\web-BerkStan.txt results\windows-local\raw\web-BerkStan-sources.csv
+exit=0 elapsed_s=3.813
+2026-11-26T15:03:56.389772+05:30 ligraplus.exe sources data\downloads\web-BerkStan.txt results\windows-local\raw\web-BerkStan-sources.csv
+exit=0 elapsed_s=3.219
+2026-11-26T15:07:28.532828+05:30 ligraplus.exe benchmark data\downloads\web-BerkStan.txt 292640 1 5 results\windows-local\raw\web-BerkStan-s292640-t1.partial 0 4096 1024 256 128
+exit=0 elapsed_s=14.531
+2026-11-26T15:07:43.072347+05:30 ligraplus.exe benchmark data\downloads\web-BerkStan.txt 292640 2 5 results\windows-local\raw\web-BerkStan-s292640-t2.partial 0 4096 1024 256 128
+exit=0 elapsed_s=14.687
+2026-11-26T15:07:57.770460+05:30 ligraplus.exe benchmark data\downloads\web-BerkStan.txt 292640 4 5 results\windows-local\raw\web-BerkStan-s292640-t4.partial 0 4096 1024 256 128
+exit=0 elapsed_s=18.016
+2026-11-26T15:08:15.785739+05:30 ligraplus.exe benchmark data\downloads\web-BerkStan.txt 292640 8 5 results\windows-local\raw\web-BerkStan-s292640-t8.partial 0 4096 1024 256 128
+exit=0 elapsed_s=23.969
+2026-11-26T15:08:39.747547+05:30 ligraplus.exe benchmark data\downloads\web-BerkStan.txt 556749 1 5 results\windows-local\raw\web-BerkStan-s556749-t1.partial 0 4096 1024 256 128
+exit=0 elapsed_s=8.218
+2026-11-26T15:08:47.974780+05:30 ligraplus.exe benchmark data\downloads\web-BerkStan.txt 556749 2 5 results\windows-local\raw\web-BerkStan-s556749-t2.partial 0 4096 1024 256 128
+exit=0 elapsed_s=7.391
+2026-11-26T15:08:55.367407+05:30 ligraplus.exe benchmark data\downloads\web-BerkStan.txt 556749 4 5 results\windows-local\raw\web-BerkStan-s556749-t4.partial 0 4096 1024 256 128
+exit=0 elapsed_s=7.516
+2026-11-26T15:09:02.878701+05:30 ligraplus.exe benchmark data\downloads\web-BerkStan.txt 556749 8 5 results\windows-local\raw\web-BerkStan-s556749-t8.partial 0 4096 1024 256 128
+exit=0 elapsed_s=7.453
+2026-11-26T15:09:10.328735+05:30 ligraplus.exe memory csr data\downloads\web-BerkStan.txt 292640 4
+representation=csr source=292640 threads=4 reached=490063 levels=577 bfs_ms=124.35 graph_bytes=41366068 bfs_aux_bytes=16447576 process_peak_rss_bytes=290758656
+exit=0 elapsed_s=3.203
+2026-11-26T15:09:13.525037+05:30 ligraplus.exe encode data\downloads\web-BerkStan.txt build-win\probe-web-BerkStan.lpg 0
+encoded vertices=685230 directed_edges=7600595 removed_edges=0 chunk=0 csr_bytes=41366068 compressed_bytes=24110520
+exit=0 elapsed_s=2.891
+2026-11-26T15:09:16.422507+05:30 ligraplus.exe memory compressed build-win\probe-web-BerkStan.lpg 292640 4
+representation=compressed source=292640 threads=4 reached=490063 levels=577 bfs_ms=157.397 graph_bytes=24110520 bfs_aux_bytes=16447576 process_peak_rss_bytes=45830144
+exit=0 elapsed_s=0.296
+2026-11-26T15:09:16.721651+05:30 ligraplus.exe encode data\downloads\web-BerkStan.txt build-win\probe-web-BerkStan.lpg 4096
+encoded vertices=685230 directed_edges=7600595 removed_edges=0 chunk=4096 csr_bytes=41366068 compressed_bytes=35036264
+exit=0 elapsed_s=3.282
+2026-11-26T15:09:20.007737+05:30 ligraplus.exe memory compressed build-win\probe-web-BerkStan.lpg 292640 4
+representation=compressed source=292640 threads=4 reached=490063 levels=577 bfs_ms=225.937 graph_bytes=35036264 bfs_aux_bytes=21929424 process_peak_rss_bytes=62259200
+exit=0 elapsed_s=0.437
+2026-11-26T15:09:20.441430+05:30 ligraplus.exe encode data\downloads\web-BerkStan.txt build-win\probe-web-BerkStan.lpg 1024
+encoded vertices=685230 directed_edges=7600595 removed_edges=0 chunk=1024 csr_bytes=41366068 compressed_bytes=35036264
+exit=0 elapsed_s=3.328
+2026-11-26T15:09:23.760571+05:30 ligraplus.exe memory compressed build-win\probe-web-BerkStan.lpg 292640 4
+representation=compressed source=292640 threads=4 reached=490063 levels=577 bfs_ms=290.942 graph_bytes=35036264 bfs_aux_bytes=21929424 process_peak_rss_bytes=62271488
+exit=0 elapsed_s=0.547
+2026-11-26T15:09:24.314818+05:30 ligraplus.exe encode data\downloads\web-BerkStan.txt build-win\probe-web-BerkStan.lpg 256
+encoded vertices=685230 directed_edges=7600595 removed_edges=0 chunk=256 csr_bytes=41366068 compressed_bytes=35036264
+exit=0 elapsed_s=3.813
+2026-11-26T15:09:28.130840+05:30 ligraplus.exe memory compressed build-win\probe-web-BerkStan.lpg 292640 4
+representation=compressed source=292640 threads=4 reached=490063 levels=577 bfs_ms=237.307 graph_bytes=35036264 bfs_aux_bytes=21929424 process_peak_rss_bytes=62279680
+exit=0 elapsed_s=0.515
+2026-11-26T15:09:28.646135+05:30 ligraplus.exe encode data\downloads\web-BerkStan.txt build-win\probe-web-BerkStan.lpg 128
+encoded vertices=685230 directed_edges=7600595 removed_edges=0 chunk=128 csr_bytes=41366068 compressed_bytes=35048606
+exit=0 elapsed_s=3.125
+2026-11-26T15:09:31.765733+05:30 ligraplus.exe memory compressed build-win\probe-web-BerkStan.lpg 292640 4
+representation=compressed source=292640 threads=4 reached=490063 levels=577 bfs_ms=194.015 graph_bytes=35048606 bfs_aux_bytes=21929424 process_peak_rss_bytes=62267392
+exit=0 elapsed_s=0.407

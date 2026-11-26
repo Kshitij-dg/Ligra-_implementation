@@ -1,0 +1,24 @@
+2026-11-26T14:59:48.272765+05:30 web-Google gzip extraction available_ram=22556119040 available_disk=37269684224 estimated_ram=781924136 estimated_disk=473830928 vector_guard=2147483648
+2026-11-26T14:59:49.041084+05:30 web-BerkStan gzip extraction available_ram=22425489408 available_disk=37194178560 estimated_ram=958710656 estimated_disk=544545536 vector_guard=2147483648
+2026-11-26T15:01:19.410807+05:30 web-Google source selection available_ram=22668783616 available_disk=37071511552 estimated_ram=781924136 estimated_disk=473830928 vector_guard=2147483648
+2026-11-26T15:01:24.844580+05:30 web-BerkStan source selection available_ram=22625067008 available_disk=37070589952 estimated_ram=958710656 estimated_disk=544545536 vector_guard=2147483648
+2026-11-26T15:03:50.633269+05:30 web-Google source selection available_ram=22717599744 available_disk=37055643648 estimated_ram=781924136 estimated_disk=473830928 vector_guard=2147483648
+2026-11-26T15:03:56.389772+05:30 web-BerkStan source selection available_ram=22663294976 available_disk=37055070208 estimated_ram=958710656 estimated_disk=544545536 vector_guard=2147483648
+2026-11-26T15:05:04.212271+05:30 web-Google source=860237 threads=1 available_ram=22815072256 available_disk=37052989440 estimated_ram=781924136 estimated_disk=473830928 vector_guard=2147483648
+2026-11-26T15:05:26.724082+05:30 web-Google source=860237 threads=2 available_ram=22874484736 available_disk=37052801024 estimated_ram=781924136 estimated_disk=473830928 vector_guard=2147483648
+2026-11-26T15:05:46.688193+05:30 web-Google source=860237 threads=4 available_ram=22826594304 available_disk=37052821504 estimated_ram=781924136 estimated_disk=473830928 vector_guard=2147483648
+2026-11-26T15:06:08.844439+05:30 web-Google source=860237 threads=8 available_ram=22835404800 available_disk=37051699200 estimated_ram=781924136 estimated_disk=473830928 vector_guard=2147483648
+2026-11-26T15:06:33.832678+05:30 web-Google source=115320 threads=1 available_ram=22865883136 available_disk=37050421248 estimated_ram=781924136 estimated_disk=473830928 vector_guard=2147483648
+2026-11-26T15:06:43.037856+05:30 web-Google source=115320 threads=2 available_ram=22882533376 available_disk=37050298368 estimated_ram=781924136 estimated_disk=473830928 vector_guard=2147483648
+2026-11-26T15:06:51.397677+05:30 web-Google source=115320 threads=4 available_ram=22899142656 available_disk=37049987072 estimated_ram=781924136 estimated_disk=473830928 vector_guard=2147483648
+2026-11-26T15:06:59.687504+05:30 web-Google source=115320 threads=8 available_ram=22876270592 available_disk=37049864192 estimated_ram=781924136 estimated_disk=473830928 vector_guard=2147483648
+2026-11-26T15:07:07.684862+05:30 web-Google isolated memory probes available_ram=22953140224 available_disk=37049724928 estimated_ram=781924136 estimated_disk=473830928 vector_guard=2147483648
+2026-11-26T15:07:28.531828+05:30 web-BerkStan source=292640 threads=1 available_ram=22991577088 available_disk=37049716736 estimated_ram=958710656 estimated_disk=544545536 vector_guard=2147483648
+2026-11-26T15:07:43.072347+05:30 web-BerkStan source=292640 threads=2 available_ram=23102472192 available_disk=37048885248 estimated_ram=958710656 estimated_disk=544545536 vector_guard=2147483648
+2026-11-26T15:07:57.770460+05:30 web-BerkStan source=292640 threads=4 available_ram=23156617216 available_disk=37051768832 estimated_ram=958710656 estimated_disk=544545536 vector_guard=2147483648
+2026-11-26T15:08:15.785739+05:30 web-BerkStan source=292640 threads=8 available_ram=23144878080 available_disk=37051338752 estimated_ram=958710656 estimated_disk=544545536 vector_guard=2147483648
+2026-11-26T15:08:39.747547+05:30 web-BerkStan source=556749 threads=1 available_ram=23170318336 available_disk=37051564032 estimated_ram=958710656 estimated_disk=544545536 vector_guard=2147483648
+2026-11-26T15:08:47.974780+05:30 web-BerkStan source=556749 threads=2 available_ram=23159455744 available_disk=37051502592 estimated_ram=958710656 estimated_disk=544545536 vector_guard=2147483648
+2026-11-26T15:08:55.367407+05:30 web-BerkStan source=556749 threads=4 available_ram=23154221056 available_disk=37051424768 estimated_ram=958710656 estimated_disk=544545536 vector_guard=2147483648
+2026-11-26T15:09:02.877701+05:30 web-BerkStan source=556749 threads=8 available_ram=23164391424 available_disk=37050875904 estimated_ram=958710656 estimated_disk=544545536 vector_guard=2147483648
+2026-11-26T15:09:10.327735+05:30 web-BerkStan isolated memory probes available_ram=23146983424 available_disk=37050867712 estimated_ram=958710656 estimated_disk=544545536 vector_guard=2147483648

@@ -1,0 +1,5 @@
+dataset,source,method,outdegree,reached,reached_pct,levels,selection,raw_vertices,raw_edges,vertices,edges
+web-Google,860237,evenly_spaced_rank,3,600496,68.5722,34,primary,875713,5105039,875713,5105039
+web-Google,115320,evenly_spaced_rank,1,1199,0.136917,10,secondary,875713,5105039,875713,5105039
+web-BerkStan,292640,top_outdegree,249,490063,71.518,577,primary,685230,7600595,685230,7600595
+web-BerkStan,556749,evenly_spaced_rank,14,12380,1.80669,21,secondary,685230,7600595,685230,7600595

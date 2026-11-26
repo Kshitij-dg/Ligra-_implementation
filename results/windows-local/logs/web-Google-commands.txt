@@ -1,0 +1,53 @@
+2026-11-26T15:01:19.411807+05:30 ligraplus.exe sources data\downloads\web-Google.txt results\windows-local\raw\web-Google-sources.csv
+exit=0 elapsed_s=5.437
+2026-11-26T15:03:50.633269+05:30 ligraplus.exe sources data\downloads\web-Google.txt results\windows-local\raw\web-Google-sources.csv
+exit=0 elapsed_s=5.750
+2026-11-26T15:05:04.213274+05:30 ligraplus.exe benchmark data\downloads\web-Google.txt 860237 1 5 results\windows-local\raw\web-Google-s860237-t1.partial 0 4096 1024 256 128
+exit=0 elapsed_s=22.500
+2026-11-26T15:05:26.724082+05:30 ligraplus.exe benchmark data\downloads\web-Google.txt 860237 2 5 results\windows-local\raw\web-Google-s860237-t2.partial 0 4096 1024 256 128
+exit=0 elapsed_s=19.969
+2026-11-26T15:05:46.689195+05:30 ligraplus.exe benchmark data\downloads\web-Google.txt 860237 4 5 results\windows-local\raw\web-Google-s860237-t4.partial 0 4096 1024 256 128
+exit=0 elapsed_s=22.156
+2026-11-26T15:06:08.844439+05:30 ligraplus.exe benchmark data\downloads\web-Google.txt 860237 8 5 results\windows-local\raw\web-Google-s860237-t8.partial 0 4096 1024 256 128
+exit=0 elapsed_s=24.985
+2026-11-26T15:06:33.832678+05:30 ligraplus.exe benchmark data\downloads\web-Google.txt 115320 1 5 results\windows-local\raw\web-Google-s115320-t1.partial 0 4096 1024 256 128
+exit=0 elapsed_s=9.203
+2026-11-26T15:06:43.037856+05:30 ligraplus.exe benchmark data\downloads\web-Google.txt 115320 2 5 results\windows-local\raw\web-Google-s115320-t2.partial 0 4096 1024 256 128
+exit=0 elapsed_s=8.359
+2026-11-26T15:06:51.397677+05:30 ligraplus.exe benchmark data\downloads\web-Google.txt 115320 4 5 results\windows-local\raw\web-Google-s115320-t4.partial 0 4096 1024 256 128
+exit=0 elapsed_s=8.297
+2026-11-26T15:06:59.687504+05:30 ligraplus.exe benchmark data\downloads\web-Google.txt 115320 8 5 results\windows-local\raw\web-Google-s115320-t8.partial 0 4096 1024 256 128
+exit=0 elapsed_s=8.000
+2026-11-26T15:07:07.687852+05:30 ligraplus.exe memory csr data\downloads\web-Google.txt 860237 4
+representation=csr source=860237 threads=4 reached=600496 levels=34 bfs_ms=224.392 graph_bytes=34431572 bfs_aux_bytes=21019168 process_peak_rss_bytes=203931648
+exit=0 elapsed_s=3.156
+2026-11-26T15:07:10.843403+05:30 ligraplus.exe encode data\downloads\web-Google.txt build-win\probe-web-Google.lpg 0
+encoded vertices=875713 directed_edges=5105039 removed_edges=0 chunk=0 csr_bytes=34431572 compressed_bytes=31818979
+exit=0 elapsed_s=2.844
+2026-11-26T15:07:13.693972+05:30 ligraplus.exe memory compressed build-win\probe-web-Google.lpg 860237 4
+representation=compressed source=860237 threads=4 reached=600496 levels=34 bfs_ms=239.367 graph_bytes=31818979 bfs_aux_bytes=21019168 process_peak_rss_bytes=58118144
+exit=0 elapsed_s=0.422
+2026-11-26T15:07:14.114843+05:30 ligraplus.exe encode data\downloads\web-Google.txt build-win\probe-web-Google.lpg 4096
+encoded vertices=875713 directed_edges=5105039 removed_edges=0 chunk=4096 csr_bytes=34431572 compressed_bytes=44740331
+exit=0 elapsed_s=3.266
+2026-11-26T15:07:17.380722+05:30 ligraplus.exe memory compressed build-win\probe-web-Google.lpg 860237 4
+representation=compressed source=860237 threads=4 reached=600496 levels=34 bfs_ms=188.203 graph_bytes=44740331 bfs_aux_bytes=28024880 process_peak_rss_bytes=78057472
+exit=0 elapsed_s=0.453
+2026-11-26T15:07:17.827926+05:30 ligraplus.exe encode data\downloads\web-Google.txt build-win\probe-web-Google.lpg 1024
+encoded vertices=875713 directed_edges=5105039 removed_edges=0 chunk=1024 csr_bytes=34431572 compressed_bytes=44740331
+exit=0 elapsed_s=3.140
+2026-11-26T15:07:20.962090+05:30 ligraplus.exe memory compressed build-win\probe-web-Google.lpg 860237 4
+representation=compressed source=860237 threads=4 reached=600496 levels=34 bfs_ms=190.643 graph_bytes=44740331 bfs_aux_bytes=28024880 process_peak_rss_bytes=78061568
+exit=0 elapsed_s=0.454
+2026-11-26T15:07:21.422459+05:30 ligraplus.exe encode data\downloads\web-Google.txt build-win\probe-web-Google.lpg 256
+encoded vertices=875713 directed_edges=5105039 removed_edges=0 chunk=256 csr_bytes=34431572 compressed_bytes=44740413
+exit=0 elapsed_s=3.125
+2026-11-26T15:07:24.545608+05:30 ligraplus.exe memory compressed build-win\probe-web-Google.lpg 860237 4
+representation=compressed source=860237 threads=4 reached=600496 levels=34 bfs_ms=227.983 graph_bytes=44740413 bfs_aux_bytes=28024880 process_peak_rss_bytes=78057472
+exit=0 elapsed_s=0.531
+2026-11-26T15:07:25.078030+05:30 ligraplus.exe encode data\downloads\web-Google.txt build-win\probe-web-Google.lpg 128
+encoded vertices=875713 directed_edges=5105039 removed_edges=0 chunk=128 csr_bytes=34431572 compressed_bytes=44741092
+exit=0 elapsed_s=3.015
+2026-11-26T15:07:28.096652+05:30 ligraplus.exe memory compressed build-win\probe-web-Google.lpg 860237 4
+representation=compressed source=860237 threads=4 reached=600496 levels=34 bfs_ms=179.866 graph_bytes=44741092 bfs_aux_bytes=28024880 process_peak_rss_bytes=78057472
+exit=0 elapsed_s=0.438

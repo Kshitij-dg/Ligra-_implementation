@@ -1,0 +1,12 @@
+{
+  "dataset": "web-BerkStan",
+  "source_page": "https://snap.stanford.edu/data/web-BerkStan.html",
+  "archive_url": "https://snap.stanford.edu/data/web-BerkStan.txt.gz",
+  "archive_sha256": "760a1de92b8f5a68616254f1eafce337cc924a095c0af636a0337294a27fbb1b",
+  "expanded_sha256": "4da41384fe2823127569a4553daa61f162c55f4bb7c3c1497c25cbb1e608087a",
+  "archive_bytes": 19657604,
+  "expanded_bytes": 110135305,
+  "gzip_verified": true,
+  "published_vertices": 685230,
+  "published_edges": 7600595
+}
