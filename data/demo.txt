@@ -1,0 +1,9 @@
+# Directed graph, duplicate, self-loop, and isolated original ID.
+10 30
+10 20
+10 30
+20 40
+30 40
+40 20
+40 40
+v 99

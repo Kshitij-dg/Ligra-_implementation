@@ -4,7 +4,9 @@
 #include <ostream>
 
 #ifdef _WIN32
+#ifndef NOMINMAX
 #define NOMINMAX
+#endif
 #include <windows.h>
 #include <psapi.h>
 #elif defined(__linux__) || defined(__APPLE__)

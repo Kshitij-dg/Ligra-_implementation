@@ -1,0 +1,45 @@
+name: Verify and benchmark
+
+on:
+  push:
+    branches:
+      - ci-validation
+    paths-ignore:
+      - 'results/**'
+      - 'presentation/**'
+      - '**.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build, test and smoke demo
+        run: |
+          make -j2 all test
+          ./scripts/run_demo.sh --quick
+      - name: Address and undefined-behavior sanitizers
+        run: make -j2 sanitize
+      - name: Generate inputs and measure
+        run: |
+          python3 scripts/generate_graphs.py
+          mkdir -p data/downloads
+          if curl -fsSL --retry 2 https://snap.stanford.edu/data/soc-Epinions1.txt.gz -o data/downloads/soc-Epinions1.txt.gz; then
+            gzip -dk data/downloads/soc-Epinions1.txt.gz
+          fi
+          for threads in 1 2 4; do
+            if ((threads <= $(nproc))); then
+              ./scripts/run_benchmarks.sh "results/ci-raw/t$threads" "$threads" 5
+            fi
+          done
+      - name: Publish raw measurements
+        uses: actions/upload-artifact@v4
+        with:
+          name: ligraplus-linux-measurements
+          path: results/ci-raw
+          if-no-files-found: error
