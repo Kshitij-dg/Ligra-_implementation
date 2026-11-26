@@ -14,6 +14,7 @@ void usage(std::ostream& out) {
         "  ligraplus validate INPUT ARCHIVE\n"
         "  ligraplus bfs csr|compressed INPUT SOURCE [THREADS] [DISTANCES.tsv]\n"
         "  ligraplus memory csr|compressed INPUT SOURCE THREADS\n"
+        "  ligraplus sources INPUT OUTPUT.csv\n"
         "  ligraplus benchmark INPUT SOURCE THREADS TRIALS OUTPUT.csv [CHUNK_EDGES ...]\n"
         "Use original vertex IDs for SOURCE. Chunk size 0 means whole adjacency lists.\n";
 }
@@ -75,6 +76,55 @@ void run_bfs(const char* mode, const char* input, lp::Id source, int threads, co
         throw std::invalid_argument("representation must be csr or compressed");
     }
 }
+
+void select_sources(const std::string& input, const std::string& path) {
+    lp::LoadStats stats;
+    const auto graph = lp::load_graph(input, stats);
+    const auto n = graph.ids.size();
+    if (!n) throw std::invalid_argument("source selection needs a nonempty graph");
+    const auto degree = [&](lp::Vertex v) { return graph.offsets[v + 1] - graph.offsets[v]; };
+    const auto by_degree = [&](lp::Vertex a, lp::Vertex b) {
+        return degree(a) != degree(b) ? degree(a) > degree(b) : a < b;
+    };
+    std::vector<lp::Vertex> hubs;
+    for (std::size_t rank = 0; rank < n; ++rank) {
+        const auto v = static_cast<lp::Vertex>(rank);
+        if (hubs.size() == 4 && !by_degree(v, hubs.back())) continue;
+        hubs.insert(std::lower_bound(hubs.begin(), hubs.end(), v, by_degree), v);
+        if (hubs.size() > 4) hubs.pop_back();
+    }
+    struct Candidate {
+        lp::Vertex vertex;
+        const char* method;
+        lp::BfsStats stats;
+    };
+    std::vector<Candidate> candidates;
+    const auto add = [&](lp::Vertex v, const char* method) {
+        if (std::none_of(candidates.begin(), candidates.end(), [&](const Candidate& c) { return c.vertex == v; })) {
+            candidates.push_back({v, method, lp::summarize(lp::reference_bfs(graph, v))});
+        }
+    };
+    for (auto hub : hubs) add(hub, "top_outdegree");
+    for (lp::Offset i = 0; i <= 16; ++i) add(i * (n - 1) / 16, "evenly_spaced_rank");
+    std::sort(candidates.begin(), candidates.end(), [](const Candidate& a, const Candidate& b) {
+        return a.stats.reached != b.stats.reached ? a.stats.reached > b.stats.reached : a.vertex < b.vertex;
+    });
+    const auto best = candidates.front().stats.reached;
+    const auto secondary = std::find_if(candidates.begin() + 1, candidates.end(), [&](const Candidate& c) {
+        return c.stats.reached >= std::max<lp::Offset>(2, n / 100) && c.stats.reached * 100 <= best * 85;
+    });
+    std::ofstream output(path);
+    if (!output) throw std::runtime_error("cannot create source selection CSV");
+    output << "source,method,outdegree,reached,reached_pct,levels,selection,raw_vertices,raw_edges,vertices,edges\n";
+    for (auto it = candidates.begin(); it != candidates.end(); ++it) {
+        output << graph.ids[it->vertex] << ',' << it->method << ',' << degree(it->vertex) << ','
+            << it->stats.reached << ',' << it->stats.reached * 100.0 / n << ',' << it->stats.levels
+            << ',' << (it == candidates.begin() ? "primary" : it == secondary ? "secondary" : "candidate")
+            << ',' << n << ',' << stats.input_edges << ',' << n << ',' << graph.neighbors.size() << '\n';
+    }
+    output.close();
+    if (!output) throw std::runtime_error("failed writing source selection CSV");
+}
 }
 
 int main(int argc, char** argv) {
@@ -105,6 +155,8 @@ int main(int argc, char** argv) {
         } else if ((command == "bfs" && argc >= 5 && argc <= 7) || (command == "memory" && argc == 6)) {
             run_bfs(argv[2], argv[3], number<lp::Id>(argv[4]), argc >= 6 ? number<int>(argv[5], 1, 4096)
                 : omp_get_max_threads(), argc == 7 ? argv[6] : nullptr, command == "memory");
+        } else if (command == "sources" && argc == 4) {
+            select_sources(argv[2], argv[3]);
         } else if (command == "benchmark" && argc >= 7) {
             std::vector<lp::Vertex> chunks;
             for (int i = 7; i < argc; ++i) chunks.push_back(number<lp::Vertex>(argv[i]));

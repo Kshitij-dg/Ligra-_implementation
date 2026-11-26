@@ -1,12 +1,21 @@
 #include "bfs.hpp"
 
 #include <iostream>
+#include <omp.h>
 #include <sstream>
 
 using namespace ligraplus;
 
-int main() {
+int main(int argc, char** argv) {
     try {
+        const auto max_threads = argc == 2 ? parse_unsigned(argv[1]) : 4;
+        if (argc > 2 || max_threads < 1 || max_threads > 8) throw std::invalid_argument("expected 1–8 threads");
+        omp_set_dynamic(0);
+        const auto check = [](const BfsResult& result, const auto& oracle, int threads) {
+            if (result.threads != threads || result.distances != oracle) {
+                throw std::runtime_error("BFS distances or actual team mismatch");
+            }
+        };
         std::istringstream input("3 6\n3 9\n6 12\n9 12\n12 3\n12 15\n24 9\nv 100\n");
         auto list = read_edges(input);
         normalize(list);
@@ -16,15 +25,13 @@ int main() {
         if (reference_bfs(graph, graph.vertex(3)) != expected) {
             throw std::runtime_error("oracle disagrees with known distances");
         }
-        for (int threads : {1, 2, 4}) {
+        for (int threads = 1; threads <= static_cast<int>(max_threads); threads *= 2) {
             for (auto id : graph.ids) {
                 const auto source = graph.vertex(id);
                 const auto oracle = reference_bfs(graph, source);
                 for (int repeat = 0; repeat < 4; ++repeat) {
-                    if (bfs(graph, source, threads).distances != oracle
-                        || bfs(compressed, source, threads).distances != oracle) {
-                        throw std::runtime_error("BFS distance mismatch");
-                    }
+                    check(bfs(graph, source, threads), oracle, threads);
+                    check(bfs(compressed, source, threads), oracle, threads);
                 }
             }
         }
@@ -36,12 +43,12 @@ int main() {
         normalize(hub);
         const auto star = make_csr(std::move(hub));
         const auto oracle = reference_bfs(star, 0);
-        if (bfs(star, 0, 4).distances != oracle) throw std::runtime_error("CSR hub mismatch");
         for (Vertex width : {0, 4096, 1024, 256, 128, 1}) {
             const auto archive = Compressed::encode(star, width);
-            for (int repeat = 0; repeat < 4; ++repeat) {
-                if (bfs(archive, 0, 4).distances != oracle) {
-                    throw std::runtime_error("chunked hub BFS distance mismatch");
+            for (int threads = 1; threads <= static_cast<int>(max_threads); threads *= 2) {
+                check(bfs(star, 0, threads), oracle, threads);
+                for (int repeat = 0; repeat < 4; ++repeat) {
+                    check(bfs(archive, 0, threads), oracle, threads);
                 }
             }
         }

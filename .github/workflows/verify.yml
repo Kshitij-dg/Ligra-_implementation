@@ -4,11 +4,17 @@ on:
   push:
     branches:
       - ci-validation
+      - main
     paths-ignore:
       - 'results/**'
       - 'presentation/**'
       - '**.md'
   workflow_dispatch:
+    inputs:
+      benchmarks:
+        description: Run the optional Linux benchmark sweep
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -26,6 +32,7 @@ jobs:
       - name: Address and undefined-behavior sanitizers
         run: make -j2 sanitize
       - name: Generate inputs and measure
+        if: github.ref_name == 'ci-validation' || inputs.benchmarks
         run: |
           python3 scripts/generate_graphs.py
           mkdir -p data/downloads
@@ -38,6 +45,7 @@ jobs:
             fi
           done
       - name: Publish raw measurements
+        if: github.ref_name == 'ci-validation' || inputs.benchmarks
         uses: actions/upload-artifact@v4
         with:
           name: ligraplus-linux-measurements
