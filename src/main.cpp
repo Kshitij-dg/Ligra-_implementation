@@ -111,7 +111,7 @@ void select_sources(const std::string& input, const std::string& path) {
     });
     const auto best = candidates.front().stats.reached;
     const auto secondary = std::find_if(candidates.begin() + 1, candidates.end(), [&](const Candidate& c) {
-        return c.stats.reached >= std::max<lp::Offset>(2, n / 100) && c.stats.reached * 100 <= best * 85;
+        return c.stats.reached >= std::max<lp::Offset>(2, n / 1000) && c.stats.reached * 100 <= best * 85;
     });
     std::ofstream output(path);
     if (!output) throw std::runtime_error("cannot create source selection CSV");
