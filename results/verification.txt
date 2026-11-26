@@ -1,0 +1,15 @@
+GitHub Actions run 45771740504, job 139745747503
+Source commit 0fb498889b902ab576ccd103d93b5fd697c9b037
+Release and sanitizer tests, demo and benchmark steps all succeeded.
+
+Selected lines from the CI job log:
+2026-11-26T06:57:05.9437883Z PASS D1: byte boundaries, exact normalized adjacency, large IDs, and malformed input
+2026-11-26T06:57:05.9439069Z PASS D3: six chunk widths, reverse-order chunk decoding, and invalid chunk offsets
+2026-11-26T06:57:05.9826903Z PASS D2: every source, directed reachability, competing discovery, and isolated vertices
+2026-11-26T06:57:05.9827610Z PASS D3: hub BFS across six widths with competing discovery
+2026-11-26T06:57:05.9891899Z PASS: exact adjacency and original IDs for 5 vertices and 5 directed edges
+2026-11-26T06:57:06.0028785Z PASS: complete distance arrays match
+2026-11-26T06:57:09.7161459Z PASS D1: byte boundaries, exact normalized adjacency, large IDs, and malformed input
+2026-11-26T06:57:09.7162058Z PASS D3: six chunk widths, reverse-order chunk decoding, and invalid chunk offsets
+2026-11-26T06:57:09.8810154Z PASS D2: every source, directed reachability, competing discovery, and isolated vertices
+2026-11-26T06:57:09.8810770Z PASS D3: hub BFS across six widths with competing discovery

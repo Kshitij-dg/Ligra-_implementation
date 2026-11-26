@@ -1,0 +1,5 @@
+e471d89a3ef05a48718b79b523bbe4ceaee0e7182420e4fcc87afc152f3a6e2a  data/generated/hub-65536.txt
+fea6d3fa4eb88345a7fb6d2ad1136df12d4335e015168365b7540faf1bc76a7c  data/generated/local-32768.txt
+bf0b4aaa4b292ec85fbe47efde2322e14b7039cdbf93f7cbb46c22673f9e5905  data/generated/local-131072.txt
+3e42b000e66cada74053ac7f8b24de291f9837264421dc2f3730b45cc58d17b1  data/downloads/soc-Epinions1.txt
+69a2dab71fa5e3a0715487599fc16ca17ddc847379325a6c765bbad6e3e36938  data/downloads/soc-Epinions1.txt.gz

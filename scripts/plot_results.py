@@ -77,16 +77,19 @@ def tables(out, rows):
             writer.writerows(rows)
 
 
-def figures(summary, out):
+def figures(summary, out, anchor=None):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
+    from matplotlib.ticker import MaxNLocator
 
     plt.rcParams.update({"axes.spines.top": False, "axes.spines.right": False, "font.size": 10,
                          "axes.titleweight": "bold", "figure.dpi": 155})
     graphs = sorted({key[:2] for key in summary})
     threads = sorted({key[2] for key in summary})
-    anchor = threads[0]
+    anchor = threads[-1] if anchor is None else anchor
+    if anchor not in threads:
+        raise ValueError(f"No benchmark trials with {anchor} threads")
     figures_dir = out / "figures"
     figures_dir.mkdir(exist_ok=True)
     labels = [g[0].removesuffix(".txt") for g in graphs]
@@ -116,7 +119,7 @@ def figures(summary, out):
     bars("B-bfs-time", f"Median BFS time at {anchor} threads", "Milliseconds", "csr_bfs_ms", "compressed_bfs_ms")
 
     def panel(title, y_label):
-        columns = min(len(graphs), 3)
+        columns = 2 if len(graphs) == 4 else min(len(graphs), 3)
         rows = math.ceil(len(graphs) / columns)
         fig, axes = plt.subplots(rows, columns, figsize=(4.25 * columns, 3.35 * rows),
                                  squeeze=False, layout="constrained")
@@ -165,13 +168,16 @@ def figures(summary, out):
                 [("chunk_bytes", "Chunk index", COLORS[1]), ("restart_payload_delta_bytes", "Restart byte delta", COLORS[2])],
                 1024)
 
-    fig, axes = panel(f"Encoding-cost amortization · {anchor} threads", "Cumulative milliseconds")
+    fig, axes = panel("Encoding-cost amortization by graph", "Cumulative milliseconds")
     for graph, ax in zip(graphs, axes):
         rows = [get(graph, anchor, chunk) for chunk in CHUNKS]
         rows = [row for row in rows if row]
         if not rows:
             continue
-        best = min(rows, key=lambda row: row["compressed_bfs_ms"])
+        finite = [row for key, row in summary.items() if key[:2] == graph and row["break_even_queries"]]
+        best = min(finite, key=lambda row: row["break_even_queries"]) if finite else min(
+            rows, key=lambda row: row["compressed_bfs_ms"])
+        ax.set_title(f"{graph[0].removesuffix('.txt')} · {best['threads']} threads")
         csr = best["csr_bfs_ms"]
         comp, enc = best["compressed_bfs_ms"], best["encode_ms"]
         end = max(10, int(best["break_even_queries"] or 0) * 2)
@@ -179,6 +185,7 @@ def figures(summary, out):
         width = best["chunk"] or "whole"
         ax.plot([0, end], [enc, enc + end * comp], label=f"Compressed · {width}", color=COLORS[1])
         ax.set_xlabel("BFS queries")
+        ax.xaxis.set_major_locator(MaxNLocator(nbins=7, integer=True))
         crossing = best["break_even_queries"]
         if crossing:
             ax.axvline(crossing, color=COLORS[2], linestyle=":", label=f"{crossing} queries")
@@ -192,11 +199,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("inputs", type=Path, nargs="+")
     parser.add_argument("--out", type=Path, default=Path("results"))
+    parser.add_argument("--anchor-threads", type=int, help="thread count for single-count figures")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     summary = summarize(read_trials(args.inputs))
     tables(args.out, list(summary.values()))
-    figures(summary, args.out)
+    figures(summary, args.out, args.anchor_threads)
     print(f"Wrote four summary CSVs and six figures for {len(summary)} configurations")
 
 
