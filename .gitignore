@@ -1,0 +1,10 @@
+/ligra/
+/build*/
+/data/generated/
+/data/downloads/
+/demo-output/
+__pycache__/
+*.lpg
+*.pyc
+slurm-*.out
+slurm-*.err
